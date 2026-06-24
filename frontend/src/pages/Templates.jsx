@@ -1,121 +1,57 @@
 import React, { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { toast } from "react-toastify";
 
 const defaultTemplates = [
   {
     id: 1,
     name: "Leave for Fever",
     subject: "Requesting Medical Leave",
-    body:
-      "Dear Sir/Madam,\n\n" +
-      "I am writing this email to inform you that I am suffering from fever and related health issues. Due to my current condition, I am unable to attend work/school today.\n\n" +
-      "I have been advised to take proper rest in order to recover fully. Hence, I kindly request you to grant me leave for 1–2 days.\n\n" +
-      "I assure you that I will resume my responsibilities once I recover.\n\n" +
-      "Thank you for your understanding.\n\n" +
-      "Regards,\n[Your Name]"
+    body: "Dear Sir/Madam,\n\nI am writing to inform you that I am currently suffering from fever and related health issues. Due to my medical condition, I am unable to attend work/school for the next few days.\n\nI have consulted a doctor who has advised me to take proper rest and medication in order to recover completely. Therefore, I kindly request you to grant me leave for the mentioned period.\n\nI will ensure that all pending tasks are completed once I return.\n\nThank you for your understanding and support.\n\nRegards,\n[Your Name]",
   },
   {
     id: 2,
     name: "Leave for Marriage",
-    subject: "Leave Request for Marriage Function",
-    body:
-      "Dear Sir/Madam,\n\n" +
-      "I would like to inform you that there is a marriage function in my family, and my presence is required for the same.\n\n" +
-      "Therefore, I kindly request you to grant me leave on the mentioned date(s). I will ensure that all my responsibilities are managed properly before my leave.\n\n" +
-      "Thank you for your support and consideration.\n\n" +
-      "Regards,\n[Your Name]"
+    subject: "Leave Request for Marriage",
+    body: "Dear Sir/Madam,\n\nI would like to inform you that there is a marriage function in my family, and my presence is required to participate in the ceremonies and preparations.\n\nDue to this personal commitment, I kindly request you to grant me leave for the specified dates. I will make sure that all my responsibilities and pending work are managed before my leave.\n\nThank you for your support and understanding.\n\nRegards,\n[Your Name]",
   },
   {
     id: 3,
-    name: "School Leave",
-    subject: "Requesting Leave for School",
-    body:
-      "Respected Teacher,\n\n" +
-      "I am unable to attend school today due to personal reasons. I kindly request you to excuse my absence for the day.\n\n" +
-      "I assure you that I will complete all the classwork and homework that I miss.\n\n" +
-      "Thank you for your kind understanding.\n\n" +
-      "Yours sincerely,\n[Your Name]"
+    name: "Job Application",
+    subject: "Application for Job Position",
+    body: "Dear Hiring Manager,\n\nI am writing to express my interest in applying for the job position at your esteemed organization. I believe that my academic background, technical skills, and enthusiasm make me a suitable candidate for this role.\n\nI am eager to contribute to your organization while gaining valuable experience and professional growth. Kindly find my resume attached for your consideration.\n\nI would appreciate the opportunity to discuss my application further.\n\nThank you for your time and consideration.\n\nRegards,\n[Your Name]",
   },
   {
     id: 4,
-    name: "Leave for HR",
-    subject: "Requesting Leave – Official Reason",
-    body:
-      "Dear HR,\n\n" +
-      "I am writing to formally request leave due to unavoidable personal circumstances.\n\n" +
-      "I have completed all my assigned tasks and ensured that my responsibilities are managed during my absence. I will also be reachable in case of any urgent requirements.\n\n" +
-      "Kindly grant me leave for the mentioned period.\n\n" +
-      "Thanks & Regards,\n[Your Name]"
+    name: "Internship Request",
+    subject: "Application for Internship",
+    body: "Dear Sir/Madam,\n\nI am writing to apply for an internship opportunity at your organization. As a student, I am eager to gain practical experience and enhance my technical and professional skills by working in a real-world environment.\n\nI am confident that this internship will help me grow both personally and professionally. I am highly motivated and ready to learn under your guidance.\n\nKindly let me know the further procedure.\n\nThank you for your time and consideration.\n\nRegards,\n[Your Name]",
   },
   {
     id: 5,
-    name: "Internship Request",
-    subject: "Application for Internship",
-    body:
-      "Dear Sir/Madam,\n\n" +
-      "I am writing to express my interest in applying for an internship position at your esteemed organization.\n\n" +
-      "I am eager to gain practical experience and enhance my skills by working under your guidance. I believe this internship will help me grow both professionally and personally.\n\n" +
-      "Kindly let me know the further procedure.\n\n" +
-      "Thank you for your time and consideration.\n\n" +
-      "Regards,\n[Your Name]"
+    name: "Project Submission",
+    subject: "Submission of Project",
+    body: "Dear Sir/Madam,\n\nAs per the instructions provided, I am submitting my project for your review and evaluation. I have completed all the required components and ensured that the project meets the given guidelines.\n\nKindly review the attached files and let me know if any modifications or improvements are required.\n\nThank you for your continuous support and guidance throughout the project.\n\nRegards,\n[Your Name]",
   },
   {
     id: 6,
-    name: "Job Application Mail",
-    subject: "Application for Job Position",
-    body:
-      "Dear Hiring Manager,\n\n" +
-      "I am writing to apply for the job position available at your organization.\n\n" +
-      "I believe my skills, qualifications, and experience make me a suitable candidate for this role. Please find my resume attached for your reference.\n\n" +
-      "I would appreciate the opportunity to discuss my application further.\n\n" +
-      "Thank you for your time and consideration.\n\n" +
-      "Regards,\n[Your Name]"
+    name: "Meeting Request",
+    subject: "Request for Meeting",
+    body: "Dear Sir/Madam,\n\nI would like to request a meeting at your convenience to discuss the matter in detail. I believe that a brief discussion will help in clarifying important points and moving forward effectively.\n\nKindly let me know your availability so that we can schedule the meeting accordingly.\n\nThank you for your time.\n\nRegards,\n[Your Name]",
   },
   {
     id: 7,
-    name: "Offer Acceptance Mail",
-    subject: "Acceptance of Job Offer",
-    body:
-      "Dear Hiring Manager,\n\n" +
-      "I am pleased to formally accept the job offer extended to me. Thank you very much for providing me with this opportunity.\n\n" +
-      "I am excited to join your organization and contribute to the team. Kindly let me know the next steps in the onboarding process.\n\n" +
-      "Looking forward to working with you.\n\n" +
-      "Regards,\n[Your Name]"
+    name: "Apology Mail",
+    subject: "Apology for Inconvenience",
+    body: "Dear Sir/Madam,\n\nI sincerely apologize for the inconvenience caused due to my recent mistake. I take full responsibility for the situation and assure you that I will take necessary precautions to avoid such issues in the future.\n\nThank you for your patience and understanding.\n\nRegards,\n[Your Name]",
   },
   {
     id: 8,
-    name: "Project Submission Mail",
-    subject: "Submission of Project Work",
-    body:
-      "Dear Sir/Madam,\n\n" +
-      "As per the given instructions, I am submitting my project for your review.\n\n" +
-      "All the required documents and files have been attached with this email. Kindly let me know if any changes or corrections are required.\n\n" +
-      "Thank you for your guidance and support throughout the project.\n\n" +
-      "Regards,\n[Your Name]"
+    name: "Follow-up Mail",
+    subject: "Follow-up on Previous Email",
+    body: "Dear Sir/Madam,\n\nI hope you are doing well. This email is a gentle follow-up regarding my previous message. I would appreciate it if you could review it and provide your response at your earliest convenience.\n\nThank you for your time and attention.\n\nRegards,\n[Your Name]",
   },
-  {
-    id: 9,
-    name: "Apology / Sorry Mail",
-    subject: "Apology Regarding Recent Issue",
-    body:
-      "Dear Sir/Madam,\n\n" +
-      "I sincerely apologize for the inconvenience caused due to my recent mistake.\n\n" +
-      "I take full responsibility for the issue and assure you that I will be more careful in the future to avoid such situations.\n\n" +
-      "Thank you for your patience and understanding.\n\n" +
-      "Regards,\n[Your Name]"
-  },
-  {
-    id: 10,
-    name: "Reminder / Follow-up Mail",
-    subject: "Gentle Reminder",
-    body:
-      "Dear Sir/Madam,\n\n" +
-      "This is a gentle reminder regarding my previous email.\n\n" +
-      "I kindly request you to review it and provide your response at your earliest convenience.\n\n" +
-      "Thank you for your time and support.\n\n" +
-      "Regards,\n[Your Name]"
-  }
 ];
 
 const Templates = () => {
@@ -123,6 +59,17 @@ const Templates = () => {
   const [to, setTo] = useState("");
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
+
+  const [showForm, setShowForm] = useState(false);
+  const [newName, setNewName] = useState("");
+  const [newSubject, setNewSubject] = useState("");
+  const [newBody, setNewBody] = useState("");
+
+  const [customTemplates, setCustomTemplates] = useState(
+    JSON.parse(localStorage.getItem("customTemplates")) || []
+  );
+
+  const [lastDeleted, setLastDeleted] = useState(null);
 
   const selectTemplate = (temp) => {
     setSelectedTemplate(temp);
@@ -132,8 +79,68 @@ const Templates = () => {
 
   const sendMail = (e) => {
     e.preventDefault();
-    console.log({ to, subject, body });
-    alert("Mail ready to send (backend connect panna real-ah send aagum)");
+    if (!to || !subject || !body) return toast.error("Fill all fields");
+
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user?.token) return toast.error("Login again - token missing");
+
+    toast.success("Sending mail ~--->");
+
+    fetch("http://localhost:5000/send-mail", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to,
+        subject,
+        body,
+        token: user.token,
+        userEmail: user.email,
+      }),
+    });
+
+    setTo("");
+    setSubject("");
+    setBody("");
+    setSelectedTemplate(null);
+  };
+
+  const saveTemplate = () => {
+    if (!newName || !newSubject || !newBody) return toast.error("Fill all fields");
+
+    const newTemplate = {
+      id: Date.now(),
+      name: newName,
+      subject: newSubject,
+      body: newBody,
+    };
+
+    const updated = [newTemplate, ...customTemplates];
+    setCustomTemplates(updated);
+    localStorage.setItem("customTemplates", JSON.stringify(updated));
+
+    setNewName("");
+    setNewSubject("");
+    setNewBody("");
+    setShowForm(false);
+    toast.success("Template added Successfully...");
+  };
+
+  const deleteTemplate = (id) => {
+    const deleted = customTemplates.find((t) => t.id === id);
+    setLastDeleted(deleted);
+    const updated = customTemplates.filter((t) => t.id !== id);
+    setCustomTemplates(updated);
+    localStorage.setItem("customTemplates", JSON.stringify(updated));
+    toast.info("Template deleted...!");
+  };
+
+  const undoDelete = () => {
+    if (!lastDeleted) return;
+    const updated = [lastDeleted, ...customTemplates];
+    setCustomTemplates(updated);
+    localStorage.setItem("customTemplates", JSON.stringify(updated));
+    setLastDeleted(null);
+    toast.success("Restored...");
   };
 
   return (
@@ -142,120 +149,139 @@ const Templates = () => {
 
       <div className="max-w-7xl mx-auto p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
 
-        {/* LEFT – Template List */}
         <div className="bg-white rounded-2xl shadow-lg p-5">
-          <h2 className="text-lg font-bold text-gray-800 mb-4">
-            Templates
-          </h2>
+          <h2 className="text-lg font-bold mb-4">Templates</h2>
 
-          <div className="space-y-3 max-h-[70vh] overflow-y-auto">
-            {defaultTemplates.map((temp) => (
-              <div
-                key={temp.id}
+          <button
+            onClick={() => setShowForm(true)}
+            className="w-full mb-3 bg-[#7fb6a4] text-white py-2 rounded"
+          >
+            + Create Template
+          </button>
+
+          {lastDeleted && (
+            <button
+              onClick={undoDelete}
+              className="w-full mb-3 bg-yellow-400 text-black py-2 rounded"
+            >
+              Undo Delete
+            </button>
+          )}
+
+          {[...defaultTemplates, ...customTemplates].map((temp) => (
+            <div
+              key={temp.id}
+              className="flex justify-between items-center p-3 border mb-2 rounded hover:bg-gray-50"
+            >
+              <span
                 onClick={() => selectTemplate(temp)}
-                className={`p-4 rounded-xl cursor-pointer border transition
-                  ${
-                    selectedTemplate?.id === temp.id
-                      ? "bg-[#e6f2ee] border-[#7fb6a4]"
-                      : "hover:bg-gray-50 border-gray-200"
-                  }`}
+                className="cursor-pointer"
               >
-                <p className="font-semibold text-gray-700">
-                  {temp.name}
-                </p>
-                <p className="text-xs text-gray-500 mt-1">
-                  Click to view details
-                </p>
-              </div>
-            ))}
-          </div>
+                {temp.name}
+              </span>
+              {customTemplates.some((t) => t.id === temp.id) && (
+                <button
+                  onClick={() => deleteTemplate(temp.id)}
+                  className="text-red-500 text-sm"
+                >
+                  !
+                </button>
+              )}
+            </div>
+          ))}
         </div>
 
-        {/* MIDDLE – Template Details */}
-        <div className="md:col-span-1 bg-white rounded-2xl shadow-lg p-5">
-          <h2 className="text-lg font-bold text-gray-800 mb-3">
-            Template Details
-          </h2>
-
+        <div className="bg-white rounded-2xl shadow-lg p-5">
+          <h2 className="text-lg font-bold mb-3">Template Details</h2>
           {selectedTemplate ? (
             <>
-              <p className="text-sm font-semibold text-gray-600 mb-1">
-                Subject
-              </p>
-              <div className="bg-gray-50 p-3 rounded-xl text-sm mb-4">
+              <p className="font-semibold">Subject</p>
+              <div className="bg-gray-50 p-3 rounded mb-3">
                 {selectedTemplate.subject}
               </div>
-
-              <p className="text-sm font-semibold text-gray-600 mb-1">
-                Message
-              </p>
-              <div className="bg-gray-50 p-3 rounded-xl text-sm whitespace-pre-line max-h-72 overflow-y-auto">
+              <p className="font-semibold">Message</p>
+              <div className="bg-gray-50 p-3 rounded whitespace-pre-line">
                 {selectedTemplate.body}
               </div>
             </>
           ) : (
-            <p className="text-gray-500 text-sm">
-              Select a template to view details
-            </p>
+            <p>Select a template</p>
           )}
         </div>
 
-        {/* RIGHT – Edit & Send */}
         <div className="md:col-span-2 bg-white rounded-2xl shadow-lg p-6">
-          <h2 className="text-lg font-bold text-gray-800 mb-4">
-            Edit & Send Email
-          </h2>
+          <h2 className="text-lg font-bold mb-4">Edit & Send Email</h2>
 
           <form onSubmit={sendMail} className="space-y-4">
-
-            <div>
-              <label className="block text-sm font-semibold text-gray-600 mb-1">
-                To Email
-              </label>
-              <input
-                type="email"
-                className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-[#7fb6a4] focus:outline-none"
-                placeholder="recipient@gmail.com"
-                value={to}
-                onChange={(e) => setTo(e.target.value)}
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-gray-600 mb-1">
-                Subject
-              </label>
-              <input
-                className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-[#7fb6a4] focus:outline-none"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-gray-600 mb-1">
-                Message
-              </label>
-              <textarea
-                className="w-full p-3 border rounded-xl h-56 focus:ring-2 focus:ring-[#7fb6a4] focus:outline-none"
-                value={body}
-                onChange={(e) => setBody(e.target.value)}
-                required
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full bg-[#7fb6a4] hover:bg-[#6aa897] text-white py-3 rounded-full font-bold shadow transition"
-            >
+            <input
+              type="email"
+              placeholder="recipient@gmail.com"
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+              className="w-full p-3 border rounded"
+            />
+            <input
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              className="w-full p-3 border rounded"
+            />
+            <textarea
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              className="w-full p-3 border rounded h-40"
+            />
+            <button className="w-full bg-[#7fb6a4] text-white py-3 rounded">
               Send Email
             </button>
           </form>
         </div>
-
       </div>
+
+      {showForm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+            onClick={() => setShowForm(false)}
+          ></div>
+          <div className="relative bg-white w-[90%] max-w-md p-6 rounded-2xl shadow-xl z-10">
+            <h2 className="text-xl font-bold mb-4 text-center">
+              Create Template
+            </h2>
+            <input
+              placeholder="Template Name"
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              className="w-full p-3 border rounded mb-3"
+            />
+            <input
+              placeholder="Subject"
+              value={newSubject}
+              onChange={(e) => setNewSubject(e.target.value)}
+              className="w-full p-3 border rounded mb-3"
+            />
+            <textarea
+              placeholder="Message"
+              value={newBody}
+              onChange={(e) => setNewBody(e.target.value)}
+              className="w-full p-3 border rounded mb-4 h-32"
+            />
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowForm(false)}
+                className="w-1/2 bg-gray-300 py-2 rounded"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={saveTemplate}
+                className="w-1/2 bg-green-500 text-white py-2 rounded"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>

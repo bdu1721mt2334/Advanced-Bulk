@@ -2,6 +2,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase";
+import { Send } from "lucide-react";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -10,7 +11,7 @@ const Header = () => {
   const handleLogout = async () => {
     await signOut(auth);
     localStorage.removeItem("user");
-    navigate("/login");
+    navigate("/");
   };
 
   return (
@@ -53,26 +54,14 @@ const Header = () => {
         </Link>
 
         <Link
-          to="/upload"
-          className="flex items-center gap-2 hover:text-[#7fb6a4] transition"
-        >
-          <img
-            src="https://img.icons8.com/fluency/24/upload.png"
-            alt="Upload Contacts"
-          />
-          Upload Contacts
-        </Link>
-
-        <Link
           to="/bulk-send"
           className="flex items-center gap-2 hover:text-[#7fb6a4] transition"
         >
-          <img
-            src="https://img.icons8.com/fluency/24/mailbox-opened.png"
-            alt="Bulk Send"
-          />
+          <Send size={20} />
           Bulk Send
         </Link>
+
+        
 
       </nav>
 
